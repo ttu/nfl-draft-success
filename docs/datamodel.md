@@ -249,6 +249,10 @@ fixture, or a file from a deploy that predates this) is left exactly as stored.
 
 Note `draftYear` is absent from the stored file — it is stamped as `2019` (the enclosing class's `year`, his debut season) by `stampFreeAgentYear` at parse time, exactly as `stampDraftYear` stamps a `DraftPick.draftYear` from its enclosing `draft-{year}.json`.
 
+## General Managers
+
+`src/data/general-managers.json` (hand-maintained; no nflverse feed carries front-office data): `{ note, tenures: [{ teamId, name, from, to }] }`. `from`/`to` are inclusive **draft years** — a GM hired before the April draft owns it, one fired after it keeps it. Where the titled GM did not hold draft control, the person who did is listed (see the file's `note`). A test asserts every team has exactly one GM for every shipped draft year, so a new season fails CI until the file is extended.
+
 ## Team Metadata
 
 32 teams with id, name, abbreviation. IDs align with nflverse (e.g. KC, BUF, LAR). Include franchise history for retention: OAK→LV, SD→LAC, STL→LAR.

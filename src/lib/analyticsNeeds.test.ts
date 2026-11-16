@@ -68,7 +68,13 @@ describe('getAnalyticsNeeds', () => {
     });
   });
 
-  it.each([ActiveView.Position, ActiveView.Roster, ActiveView.RosterRankings])(
+  it.each([
+    ActiveView.Position,
+    ActiveView.Roster,
+    ActiveView.RosterRankings,
+    ActiveView.Gms,
+    ActiveView.GmDetail,
+  ])(
     'asks for nothing on the %s view, which renders from the draft classes directly',
     (activeView) => {
       expect(needsFor(activeView)).toEqual({

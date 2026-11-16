@@ -1,3 +1,4 @@
+import { GM_TENURES } from '../lib/generalManagers';
 import { describe, it, expect } from 'vitest';
 import { buildSiteRoutes } from './siteRoutes';
 import { TEAMS } from '../data/teams';
@@ -25,7 +26,10 @@ describe('buildSiteRoutes', () => {
     }
     for (let y = min; y <= max; y++) expect(paths).toContain(`/year/${y}`);
     for (const p of positions) expect(paths).toContain(`/position/${p}`);
-    expect(paths).toHaveLength(3 + TEAMS.length * 2 + (max - min + 1) + 3);
+    const gmCount = new Set(GM_TENURES.map((t) => t.name)).size;
+    expect(paths).toHaveLength(
+      4 + TEAMS.length * 2 + (max - min + 1) + 3 + gmCount,
+    );
   });
 
   it('emits no duplicate paths', () => {
@@ -64,5 +68,20 @@ describe('the league-wide rosters board', () => {
   it('is published as its own indexable route', () => {
     const paths = buildSiteRoutes(['QB']).map((r) => r.path);
     expect(paths).toContain('/rosters');
+  });
+});
+
+describe('the general managers board', () => {
+  it('is published as its own indexable route', () => {
+    const paths = buildSiteRoutes(['QB']).map((r) => r.path);
+    expect(paths).toContain('/gms');
+  });
+});
+
+describe('GM pages', () => {
+  it('publishes one route per GM', () => {
+    const paths = buildSiteRoutes(['QB']).map((r) => r.path);
+    expect(paths).toContain('/gm/brett-veach');
+    expect(paths).toContain('/gm/john-dorsey');
   });
 });

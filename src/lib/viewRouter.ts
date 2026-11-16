@@ -16,16 +16,17 @@ export function parsePositionParam(
 
 /**
  * Selects the active high-level view from route/state signals. Routes are
- * mutually exclusive, and order matters: a `/year/:y` route wins over a
- * `/position/:p` route, which wins over a `/highlights` route, which wins over
- * a `/rosters` route, which wins over a `/roster/:teamId` route, which wins
- * over a `/:teamId` route, which falls back to the team-rankings landing view.
+ * mutually exclusive, and the first match wins, in this order: `/year/:y`,
+ * `/position/:p`, `/highlights`, `/rosters`, `/gms`, `/gm/:slug`,
+ * `/roster/:teamId`, `/:teamId`. Nothing matched: the team-rankings landing view.
  */
 export function determineActiveView({
   isYearView,
   isPositionView,
   isHighlightsView = false,
   isRosterRankingsView = false,
+  isGmsView = false,
+  isGmDetailView = false,
   isRosterView = false,
   hasSelectedTeam,
 }: {
@@ -33,6 +34,8 @@ export function determineActiveView({
   isPositionView: boolean;
   isHighlightsView?: boolean;
   isRosterRankingsView?: boolean;
+  isGmsView?: boolean;
+  isGmDetailView?: boolean;
   isRosterView?: boolean;
   hasSelectedTeam: boolean;
 }): ActiveView {
@@ -40,6 +43,8 @@ export function determineActiveView({
   if (isPositionView) return ActiveView.Position;
   if (isHighlightsView) return ActiveView.Highlights;
   if (isRosterRankingsView) return ActiveView.RosterRankings;
+  if (isGmsView) return ActiveView.Gms;
+  if (isGmDetailView) return ActiveView.GmDetail;
   if (isRosterView && hasSelectedTeam) return ActiveView.Roster;
   if (hasSelectedTeam) return ActiveView.TeamDetail;
   return ActiveView.TeamRankings;

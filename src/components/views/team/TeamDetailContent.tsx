@@ -1,3 +1,4 @@
+import { getGeneralManager } from '../../../lib/generalManagers';
 import { memo, useCallback, useMemo, type CSSProperties } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { TEAMS } from '../../../data/teams';
@@ -171,6 +172,7 @@ function TeamDetailContentImpl({
 
       <ClassGrid
         metricsRows={metricsRows}
+        teamId={selectedTeam}
         color={color}
         onSelectYear={scrollToRosterYear}
       />
@@ -346,10 +348,12 @@ type MetricsRow = ReturnType<typeof buildDraftClassMetricsRows>[number];
 
 const ClassGrid = memo(function ClassGrid({
   metricsRows,
+  teamId,
   color,
   onSelectYear,
 }: {
   metricsRows: MetricsRow[];
+  teamId: string;
   color: string;
   onSelectYear: (year: number) => void;
 }) {
@@ -370,6 +374,7 @@ const ClassGrid = memo(function ClassGrid({
       </div>
       <div className="class-grid">
         {metricsRows.map(({ dc, metrics }) => {
+          const gm = getGeneralManager(teamId, dc.year);
           const showAwait =
             latestYearWithAwaiting != null &&
             dc.year === latestYearWithAwaiting;
@@ -392,6 +397,7 @@ const ClassGrid = memo(function ClassGrid({
                     : '—'}
                 </span>
               </div>
+              {gm && <div className="class-card__gm">GM {gm}</div>}
               <div className="class-card__divider" />
               <div className="class-card__row">
                 <span>Picks</span>

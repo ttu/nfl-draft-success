@@ -78,6 +78,8 @@ export function getAnalyticsNeeds({
     case ActiveView.Position:
     case ActiveView.Roster:
     case ActiveView.RosterRankings:
+    case ActiveView.Gms:
+    case ActiveView.GmDetail:
       return NONE;
   }
 }

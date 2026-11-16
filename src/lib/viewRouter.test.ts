@@ -61,6 +61,26 @@ describe('determineActiveView', () => {
       }),
     ).toBe(ActiveView.Highlights);
   });
+  it('selects the GM detail view on a /gm/:slug route', () => {
+    expect(
+      determineActiveView({
+        isYearView: false,
+        isPositionView: false,
+        isGmDetailView: true,
+        hasSelectedTeam: false,
+      }),
+    ).toBe(ActiveView.GmDetail);
+  });
+  it('selects the GMs view on the /gms route', () => {
+    expect(
+      determineActiveView({
+        isYearView: false,
+        isPositionView: false,
+        isGmsView: true,
+        hasSelectedTeam: false,
+      }),
+    ).toBe(ActiveView.Gms);
+  });
   it('selects the roster view when on a roster route', () => {
     expect(
       determineActiveView({

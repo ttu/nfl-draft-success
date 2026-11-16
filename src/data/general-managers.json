@@ -1,0 +1,527 @@
+{
+  "note": "Who ran each team's draft, by draft year (inclusive). Hand-maintained from Wikipedia team GM lists and Pro-Football-Reference executive pages: no nflverse feed carries this. Draft-year based: a GM hired before the April draft owns it; one fired after it keeps it. Where the titled GM did not hold draft control, the person who did is listed (Belichick NE, Jerry Jones DAL, Duke Tobin CIN, Chip Kelly PHI 2015, Bill O'Brien HOU 2020, Ron Rivera WAS 2020).",
+  "tenures": [
+    {
+      "teamId": "ARI",
+      "name": "Steve Keim",
+      "from": 2013,
+      "to": 2022
+    },
+    {
+      "teamId": "ARI",
+      "name": "Monti Ossenfort",
+      "from": 2023,
+      "to": 2026
+    },
+    {
+      "teamId": "ATL",
+      "name": "Thomas Dimitroff",
+      "from": 2013,
+      "to": 2020
+    },
+    {
+      "teamId": "ATL",
+      "name": "Terry Fontenot",
+      "from": 2021,
+      "to": 2025
+    },
+    {
+      "teamId": "ATL",
+      "name": "Ian Cunningham",
+      "from": 2026,
+      "to": 2026
+    },
+    {
+      "teamId": "BAL",
+      "name": "Ozzie Newsome",
+      "from": 2013,
+      "to": 2018
+    },
+    {
+      "teamId": "BAL",
+      "name": "Eric DeCosta",
+      "from": 2019,
+      "to": 2026
+    },
+    {
+      "teamId": "BUF",
+      "name": "Buddy Nix",
+      "from": 2013,
+      "to": 2013
+    },
+    {
+      "teamId": "BUF",
+      "name": "Doug Whaley",
+      "from": 2014,
+      "to": 2017
+    },
+    {
+      "teamId": "BUF",
+      "name": "Brandon Beane",
+      "from": 2018,
+      "to": 2026
+    },
+    {
+      "teamId": "CAR",
+      "name": "Dave Gettleman",
+      "from": 2013,
+      "to": 2017
+    },
+    {
+      "teamId": "CAR",
+      "name": "Marty Hurney",
+      "from": 2018,
+      "to": 2019
+    },
+    {
+      "teamId": "CAR",
+      "name": "Scott Fitterer",
+      "from": 2020,
+      "to": 2023
+    },
+    {
+      "teamId": "CAR",
+      "name": "Dan Morgan",
+      "from": 2024,
+      "to": 2026
+    },
+    {
+      "teamId": "CHI",
+      "name": "Phil Emery",
+      "from": 2013,
+      "to": 2014
+    },
+    {
+      "teamId": "CHI",
+      "name": "Ryan Pace",
+      "from": 2015,
+      "to": 2021
+    },
+    {
+      "teamId": "CHI",
+      "name": "Ryan Poles",
+      "from": 2022,
+      "to": 2026
+    },
+    {
+      "teamId": "CIN",
+      "name": "Duke Tobin",
+      "from": 2013,
+      "to": 2026
+    },
+    {
+      "teamId": "CLE",
+      "name": "Mike Lombardi",
+      "from": 2013,
+      "to": 2013
+    },
+    {
+      "teamId": "CLE",
+      "name": "Ray Farmer",
+      "from": 2014,
+      "to": 2015
+    },
+    {
+      "teamId": "CLE",
+      "name": "Sashi Brown",
+      "from": 2016,
+      "to": 2017
+    },
+    {
+      "teamId": "CLE",
+      "name": "John Dorsey",
+      "from": 2018,
+      "to": 2019
+    },
+    {
+      "teamId": "CLE",
+      "name": "Andrew Berry",
+      "from": 2020,
+      "to": 2026
+    },
+    {
+      "teamId": "DAL",
+      "name": "Jerry Jones",
+      "from": 2013,
+      "to": 2026
+    },
+    {
+      "teamId": "DEN",
+      "name": "John Elway",
+      "from": 2013,
+      "to": 2020
+    },
+    {
+      "teamId": "DEN",
+      "name": "George Paton",
+      "from": 2021,
+      "to": 2026
+    },
+    {
+      "teamId": "DET",
+      "name": "Martin Mayhew",
+      "from": 2013,
+      "to": 2015
+    },
+    {
+      "teamId": "DET",
+      "name": "Bob Quinn",
+      "from": 2016,
+      "to": 2020
+    },
+    {
+      "teamId": "DET",
+      "name": "Brad Holmes",
+      "from": 2021,
+      "to": 2026
+    },
+    {
+      "teamId": "GB",
+      "name": "Ted Thompson",
+      "from": 2013,
+      "to": 2017
+    },
+    {
+      "teamId": "GB",
+      "name": "Brian Gutekunst",
+      "from": 2018,
+      "to": 2026
+    },
+    {
+      "teamId": "HOU",
+      "name": "Rick Smith",
+      "from": 2013,
+      "to": 2017
+    },
+    {
+      "teamId": "HOU",
+      "name": "Brian Gaine",
+      "from": 2018,
+      "to": 2019
+    },
+    {
+      "teamId": "HOU",
+      "name": "Bill O'Brien",
+      "from": 2020,
+      "to": 2020
+    },
+    {
+      "teamId": "HOU",
+      "name": "Nick Caserio",
+      "from": 2021,
+      "to": 2026
+    },
+    {
+      "teamId": "IND",
+      "name": "Ryan Grigson",
+      "from": 2013,
+      "to": 2016
+    },
+    {
+      "teamId": "IND",
+      "name": "Chris Ballard",
+      "from": 2017,
+      "to": 2026
+    },
+    {
+      "teamId": "JAX",
+      "name": "David Caldwell",
+      "from": 2013,
+      "to": 2020
+    },
+    {
+      "teamId": "JAX",
+      "name": "Trent Baalke",
+      "from": 2021,
+      "to": 2024
+    },
+    {
+      "teamId": "JAX",
+      "name": "James Gladstone",
+      "from": 2025,
+      "to": 2026
+    },
+    {
+      "teamId": "KC",
+      "name": "John Dorsey",
+      "from": 2013,
+      "to": 2017
+    },
+    {
+      "teamId": "KC",
+      "name": "Brett Veach",
+      "from": 2018,
+      "to": 2026
+    },
+    {
+      "teamId": "LV",
+      "name": "Reggie McKenzie",
+      "from": 2013,
+      "to": 2018
+    },
+    {
+      "teamId": "LV",
+      "name": "Mike Mayock",
+      "from": 2019,
+      "to": 2021
+    },
+    {
+      "teamId": "LV",
+      "name": "Dave Ziegler",
+      "from": 2022,
+      "to": 2023
+    },
+    {
+      "teamId": "LV",
+      "name": "Tom Telesco",
+      "from": 2024,
+      "to": 2024
+    },
+    {
+      "teamId": "LV",
+      "name": "John Spytek",
+      "from": 2025,
+      "to": 2026
+    },
+    {
+      "teamId": "LAC",
+      "name": "Tom Telesco",
+      "from": 2013,
+      "to": 2023
+    },
+    {
+      "teamId": "LAC",
+      "name": "Joe Hortiz",
+      "from": 2024,
+      "to": 2026
+    },
+    {
+      "teamId": "LAR",
+      "name": "Les Snead",
+      "from": 2013,
+      "to": 2026
+    },
+    {
+      "teamId": "MIA",
+      "name": "Jeff Ireland",
+      "from": 2013,
+      "to": 2013
+    },
+    {
+      "teamId": "MIA",
+      "name": "Dennis Hickey",
+      "from": 2014,
+      "to": 2015
+    },
+    {
+      "teamId": "MIA",
+      "name": "Chris Grier",
+      "from": 2016,
+      "to": 2025
+    },
+    {
+      "teamId": "MIA",
+      "name": "Jon-Eric Sullivan",
+      "from": 2026,
+      "to": 2026
+    },
+    {
+      "teamId": "MIN",
+      "name": "Rick Spielman",
+      "from": 2013,
+      "to": 2021
+    },
+    {
+      "teamId": "MIN",
+      "name": "Kwesi Adofo-Mensah",
+      "from": 2022,
+      "to": 2025
+    },
+    {
+      "teamId": "MIN",
+      "name": "Rob Brzezinski",
+      "from": 2026,
+      "to": 2026
+    },
+    {
+      "teamId": "NE",
+      "name": "Bill Belichick",
+      "from": 2013,
+      "to": 2023
+    },
+    {
+      "teamId": "NE",
+      "name": "Eliot Wolf",
+      "from": 2024,
+      "to": 2026
+    },
+    {
+      "teamId": "NO",
+      "name": "Mickey Loomis",
+      "from": 2013,
+      "to": 2026
+    },
+    {
+      "teamId": "NYG",
+      "name": "Jerry Reese",
+      "from": 2013,
+      "to": 2017
+    },
+    {
+      "teamId": "NYG",
+      "name": "Dave Gettleman",
+      "from": 2018,
+      "to": 2021
+    },
+    {
+      "teamId": "NYG",
+      "name": "Joe Schoen",
+      "from": 2022,
+      "to": 2026
+    },
+    {
+      "teamId": "NYJ",
+      "name": "John Idzik",
+      "from": 2013,
+      "to": 2014
+    },
+    {
+      "teamId": "NYJ",
+      "name": "Mike Maccagnan",
+      "from": 2015,
+      "to": 2019
+    },
+    {
+      "teamId": "NYJ",
+      "name": "Joe Douglas",
+      "from": 2020,
+      "to": 2024
+    },
+    {
+      "teamId": "NYJ",
+      "name": "Darren Mougey",
+      "from": 2025,
+      "to": 2026
+    },
+    {
+      "teamId": "PHI",
+      "name": "Howie Roseman",
+      "from": 2013,
+      "to": 2014
+    },
+    {
+      "teamId": "PHI",
+      "name": "Chip Kelly",
+      "from": 2015,
+      "to": 2015
+    },
+    {
+      "teamId": "PHI",
+      "name": "Howie Roseman",
+      "from": 2016,
+      "to": 2026
+    },
+    {
+      "teamId": "PIT",
+      "name": "Kevin Colbert",
+      "from": 2013,
+      "to": 2022
+    },
+    {
+      "teamId": "PIT",
+      "name": "Omar Khan",
+      "from": 2023,
+      "to": 2026
+    },
+    {
+      "teamId": "SF",
+      "name": "Trent Baalke",
+      "from": 2013,
+      "to": 2016
+    },
+    {
+      "teamId": "SF",
+      "name": "John Lynch",
+      "from": 2017,
+      "to": 2026
+    },
+    {
+      "teamId": "SEA",
+      "name": "John Schneider",
+      "from": 2013,
+      "to": 2026
+    },
+    {
+      "teamId": "TB",
+      "name": "Mark Dominik",
+      "from": 2013,
+      "to": 2013
+    },
+    {
+      "teamId": "TB",
+      "name": "Jason Licht",
+      "from": 2014,
+      "to": 2026
+    },
+    {
+      "teamId": "TEN",
+      "name": "Ruston Webster",
+      "from": 2013,
+      "to": 2015
+    },
+    {
+      "teamId": "TEN",
+      "name": "Jon Robinson",
+      "from": 2016,
+      "to": 2022
+    },
+    {
+      "teamId": "TEN",
+      "name": "Ran Carthon",
+      "from": 2023,
+      "to": 2024
+    },
+    {
+      "teamId": "TEN",
+      "name": "Mike Borgonzi",
+      "from": 2025,
+      "to": 2026
+    },
+    {
+      "teamId": "WAS",
+      "name": "Bruce Allen",
+      "from": 2013,
+      "to": 2014
+    },
+    {
+      "teamId": "WAS",
+      "name": "Scot McCloughan",
+      "from": 2015,
+      "to": 2016
+    },
+    {
+      "teamId": "WAS",
+      "name": "Bruce Allen",
+      "from": 2017,
+      "to": 2019
+    },
+    {
+      "teamId": "WAS",
+      "name": "Ron Rivera",
+      "from": 2020,
+      "to": 2020
+    },
+    {
+      "teamId": "WAS",
+      "name": "Martin Mayhew",
+      "from": 2021,
+      "to": 2023
+    },
+    {
+      "teamId": "WAS",
+      "name": "Adam Peters",
+      "from": 2024,
+      "to": 2026
+    }
+  ]
+}

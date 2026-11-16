@@ -437,6 +437,20 @@ overSlot(team)  = mean(overSlot(pick) for scored picks)
 
 **Caveats:** over slot removes capital, not luck — it is still built on the snap-based score, so it rewards a pick that _plays_ relative to its slot, not one graded on play quality. And the head of an empirical curve rests on a thin sample (~30 picks per top-10 bucket against ~390 in the late rounds), so the top-of-draft expectations move more than the tail as new classes mature.
 
+### 7.4c General managers (`/gms`)
+
+**Functions:** `getGmSummaries` (the `/gms` list: one row per GM, pooling every team they ran) and `getGmStints` (per team, for the GM page) in `src/lib/generalManagers.ts`; data in `src/data/general-managers.json`.
+
+Each GM (or stint) is summarised over every shipped class:
+
+- **Mature classes only:** a class counts once it has 2 completed seasons (`MATURE_SEASONS`); younger classes are counted but not scored.
+- **Year-adjusted over slot:** each pick's over slot (§7.4) minus that draft year's league mean, then averaged per stint. Raw over slot drifts by draft year (about −15 for 2013 classes to +8 for 2022), which would rank every long-tenured GM below every recent hire on era alone.
+- **Uncertainty:** ± is the standard error of the mean over picks. "Clear" means more than 2 SE from zero, and only with ≥3 scored classes (`MIN_JUDGED_CLASSES`); GMs with fewer are listed after, muted.
+
+**GM page (`/gm/:slug`, `getGmDraftYears`):** one row per draft the GM ran, across teams. Rank is the team's place among all 32 that year by class score — `getTeamRankSummary` on that single class, i.e. the Rankings page narrowed to one draft. Classes with fewer than 2 completed seasons are flagged "early"; a class with no scored pick has no score or rank.
+
+**Caveat — mostly noise:** with ~7 picks per class, a split-half test (odd vs even draft years within a stint, 2013–2022 classes) found no persistence of year-adjusted over slot (r ≈ −0.03, permutation p ≈ 0.57), and the count of stints beyond 2 SE is about what chance predicts. The view is descriptive, not a ranking.
+
 ### 7.4b Free-agent expectation baseline
 
 **Function:** `deriveFreeAgentBaseline` in `src/lib/deriveFreeAgentBaseline.ts`; consumed via `expectedScoreForFreeAgent` in `src/lib/overSlot.ts`; stored in `src/data/fa-baseline.json`.

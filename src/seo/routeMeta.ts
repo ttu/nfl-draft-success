@@ -9,6 +9,7 @@
  * - `./documentMeta.ts` re-applies it on client-side navigation, so the
  *   head keeps up once the SPA takes over.
  */
+import { findGmBySlug } from '../lib/generalManagers';
 import { TEAMS } from '../data/teams';
 import { DRAFT_YEAR_BOUNDS } from '../lib/draftYearBounds';
 import { normalizeDraftPosition } from '../lib/normalizeDraftPosition';
@@ -121,6 +122,40 @@ const ROSTERS_META: RouteMeta = {
   canonicalPath: '/rosters',
 };
 
+const GMS_META: RouteMeta = {
+  title: `NFL GM Draft Records | ${SITE_NAME}`,
+  description: `Every NFL general manager of the ${YEAR_SPAN} drafts: the classes each one ran and how the picks played against their draft slot.`,
+  canonicalPath: '/gms',
+};
+
+function gmMeta(slug: string): RouteMeta | null {
+  const name = findGmBySlug(slug);
+  if (!name) return null;
+  return {
+    title: `${name} Draft Record | ${SITE_NAME}`,
+    description: `Every draft ${name} ran as an NFL general manager, team by team: picks, class score and where each class ranked league-wide that year.`,
+    canonicalPath: `/gm/${slug}`,
+  };
+}
+
+/** Two-segment routes (`/{prefix}/{value}`) resolved from their value. */
+const PREFIX_META: Record<
+  string,
+  ((value: string) => RouteMeta | null) | undefined
+> = {
+  year: yearMeta,
+  position: positionMeta,
+  roster: rosterMeta,
+  gm: gmMeta,
+};
+
+/** Single-segment routes with fixed metadata. */
+const STATIC_META: Record<string, RouteMeta | undefined> = {
+  highlights: HIGHLIGHTS_META,
+  rosters: ROSTERS_META,
+  gms: GMS_META,
+};
+
 /**
  * Metadata for a location pathname. Anything unrecognised — an unknown team, a
  * year outside the published classes, a stray path — falls back to the site
@@ -138,17 +173,15 @@ export function resolveRouteMeta(
   if (segments.length === 0) return DEFAULT_ROUTE_META;
 
   if (segments.length === 1) {
-    if (segments[0] === 'highlights') return HIGHLIGHTS_META;
-    if (segments[0] === 'rosters') return ROSTERS_META;
-    return teamMeta(segments[0]) ?? DEFAULT_ROUTE_META;
+    return (
+      STATIC_META[segments[0]] ?? teamMeta(segments[0]) ?? DEFAULT_ROUTE_META
+    );
   }
 
   if (segments.length === 2) {
     const [prefix, value] = segments;
-    if (prefix === 'year') return yearMeta(value) ?? DEFAULT_ROUTE_META;
-    if (prefix === 'position') return positionMeta(value) ?? DEFAULT_ROUTE_META;
     if (prefix === 'player') return playerMeta(value, options.playerName);
-    if (prefix === 'roster') return rosterMeta(value) ?? DEFAULT_ROUTE_META;
+    return PREFIX_META[prefix]?.(value) ?? DEFAULT_ROUTE_META;
   }
 
   return DEFAULT_ROUTE_META;

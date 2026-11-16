@@ -1,4 +1,11 @@
 import {
+  findGmBySlug,
+  getGmDraftYears,
+  getGmStints,
+  getGmSummaries,
+} from './lib/generalManagers';
+import { LATEST_COMPLETED_SEASON } from './lib/seasonInProgress';
+import {
   useState,
   useEffect,
   useLayoutEffect,
@@ -7,6 +14,7 @@ import {
   useRef,
   lazy,
   Suspense,
+  type ReactNode,
 } from 'react';
 import {
   Routes,
@@ -145,6 +153,16 @@ const RosterView = lazy(() =>
     default: m.RosterView,
   })),
 );
+const GmView = lazy(() =>
+  import('./components/views/gm/GmView').then((m) => ({
+    default: m.GmView,
+  })),
+);
+const GmDetailView = lazy(() =>
+  import('./components/views/gm/GmDetailView').then((m) => ({
+    default: m.GmDetailView,
+  })),
+);
 const RosterRankingsView = lazy(() =>
   import('./components/views/team/RosterRankingsView').then((m) => ({
     default: m.RosterRankingsView,
@@ -174,6 +192,8 @@ const ACTIVE_VIEW_TAB: Record<ActiveView, MastheadTab> = {
   [ActiveView.Highlights]: 'highlights',
   [ActiveView.Roster]: 'roster',
   [ActiveView.RosterRankings]: 'rosters',
+  [ActiveView.Gms]: 'gms',
+  [ActiveView.GmDetail]: 'gms',
 };
 
 /**
@@ -689,6 +709,15 @@ type AppRouteParams = {
   playerId?: string;
 };
 
+/** `/gm/:slug`: whether we are on it, and the GM it names (undefined if unknown). */
+function useGmRoute() {
+  const match = useMatch('/gm/:gmSlug');
+  return {
+    isGmDetailView: match != null,
+    gmName: findGmBySlug(match?.params.gmSlug ?? ''),
+  };
+}
+
 function AppContent() {
   const {
     teamId,
@@ -702,6 +731,8 @@ function AppContent() {
   const isHighlightsView = !!useMatch('/highlights');
   const isRosterView = !!useMatch('/roster/:teamId');
   const isRosterRankingsView = !!useMatch('/rosters');
+  const isGmsView = !!useMatch('/gms');
+  const { isGmDetailView, gmName } = useGmRoute();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const routeYearValid = isRouteYearValid(draftYearParam, yearBounds);
@@ -715,6 +746,8 @@ function AppContent() {
     isPositionView,
     isHighlightsView,
     isRosterRankingsView,
+    isGmsView,
+    isGmDetailView,
     isRosterView,
     hasSelectedTeam: selectedTeam != null,
   });
@@ -737,7 +770,9 @@ function AppContent() {
     draftClasses: rosterClasses,
     freeAgentClasses: rosterFreeAgentClasses,
     error: rosterError,
-  } = useRosterClasses(isRosterView || isRosterRankingsView);
+  } = useRosterClasses(
+    isRosterView || isRosterRankingsView || isGmsView || isGmDetailView,
+  );
 
   const { startYear, endYear } = useResolvedYearRange(
     forcedSingleYear,
@@ -1034,6 +1069,7 @@ function AppContent() {
         playerName: playerInfo?.pick.playerName,
         playerBackLabel: playerBackTarget.label,
         onPlayerBack: handlePlayerBack,
+        gmName,
       })}
 
       {showLandingIntro &&
@@ -1093,6 +1129,7 @@ function AppContent() {
           rosterClasses,
           rosterFreeAgentClasses,
           rosterError,
+          gmName,
           freeAgentClasses,
           freeAgentClassesResolved,
         })}
@@ -1133,10 +1170,39 @@ interface SubbarArgs {
   onShowRankings: () => void;
   /** Up one level from a team's roster: the league-wide board. */
   onShowRosters: () => void;
+  /** GM named by a `/gm/:slug` route, for its crumb. */
+  gmName?: string;
   canonicalPosition: string | null;
   playerName?: string;
   playerBackLabel?: string;
   onPlayerBack?: () => void;
+}
+
+/** `Rankings / General managers`, or `GMs / {name}` on a GM's own page. */
+function renderGmSubbar(
+  gmName: string | undefined,
+  onShowRankings: () => void,
+) {
+  if (gmName === undefined) {
+    return (
+      <Subbar>
+        <button className="subbar__crumb" onClick={onShowRankings}>
+          ← Rankings
+        </button>
+        <span className="subbar__slash">/</span>
+        <span className="subbar__crumb-active">General managers</span>
+      </Subbar>
+    );
+  }
+  return (
+    <Subbar>
+      <Link className="subbar__crumb" to="/gms">
+        ← GMs
+      </Link>
+      <span className="subbar__slash">/</span>
+      <span className="subbar__crumb-active">{gmName}</span>
+    </Subbar>
+  );
 }
 
 function renderSubbar(a: SubbarArgs) {
@@ -1214,6 +1280,9 @@ function renderSubbar(a: SubbarArgs) {
         <span className="subbar__crumb-active">Current rosters</span>
       </Subbar>
     );
+  }
+  if (activeView === ActiveView.Gms || activeView === ActiveView.GmDetail) {
+    return renderGmSubbar(a.gmName, onShowRankings);
   }
   if (activeView === ActiveView.Roster) {
     return (
@@ -1339,6 +1408,8 @@ interface RenderMainArgs {
   rosterFreeAgentClasses: FreeAgentClass[];
   /** Set when the roster's full-range load failed; the alert below says why. */
   rosterError: string | null;
+  /** GM named by a `/gm/:slug` route; undefined for an unknown slug. */
+  gmName: string | undefined;
   // Read by TeamDetailContent's undrafted free-agent section and by
   // YearDraftView's undrafted block. Fetched only for the views that read it.
   freeAgentClasses: FreeAgentClass[];
@@ -1449,16 +1520,71 @@ function renderRosterRankings(a: RenderMainArgs) {
   );
 }
 
+function renderGms(a: RenderMainArgs) {
+  if (!a.rosterClasses) {
+    if (a.rosterError) return null;
+    return <LoadingSpinner message="Loading draft data…" />;
+  }
+  return (
+    <Suspense fallback={<LoadingSpinner />}>
+      <GmView
+        gms={getGmSummaries(a.rosterClasses, {
+          latestCompletedSeason: LATEST_COMPLETED_SEASON,
+          draftingTeamOnly: a.draftingTeamOnly,
+        })}
+      />
+    </Suspense>
+  );
+}
+
+/** Views that read every shipped class rather than the selected year range. */
+const ALL_YEARS_VIEWS: Partial<
+  Record<ActiveView, (a: RenderMainArgs) => ReactNode>
+> = {
+  [ActiveView.RosterRankings]: renderRosterRankings,
+  [ActiveView.Roster]: renderRosterView,
+  [ActiveView.Gms]: renderGms,
+  [ActiveView.GmDetail]: renderGmDetail,
+};
+
+/** Dead end for a GM slug that matches nobody. */
+function GmNotFound() {
+  return (
+    <div className="empty-state" role="status">
+      <p className="empty-state__title">No GM here.</p>
+      <p>That link points at a general manager this data does not carry.</p>
+      <Link to="/gms">← All general managers</Link>
+    </div>
+  );
+}
+
+function renderGmDetail(a: RenderMainArgs) {
+  if (!a.gmName) return <GmNotFound />;
+  if (!a.rosterClasses) {
+    if (a.rosterError) return null;
+    return <LoadingSpinner message="Loading draft data…" />;
+  }
+  const opts = {
+    latestCompletedSeason: LATEST_COMPLETED_SEASON,
+    draftingTeamOnly: a.draftingTeamOnly,
+  };
+  return (
+    <Suspense fallback={<LoadingSpinner />}>
+      <GmDetailView
+        name={a.gmName}
+        years={getGmDraftYears(a.rosterClasses, a.gmName, opts)}
+        stints={getGmStints(a.rosterClasses, opts, a.gmName)}
+      />
+    </Suspense>
+  );
+}
+
 function renderMainContent(a: RenderMainArgs) {
   if (a.isPlayerView) {
     return renderPlayerView(a);
   }
-  if (a.activeView === ActiveView.RosterRankings) {
-    return renderRosterRankings(a);
-  }
-  if (a.activeView === ActiveView.Roster) {
-    return renderRosterView(a);
-  }
+  const allYearsView = ALL_YEARS_VIEWS[a.activeView];
+  if (allYearsView) return allYearsView(a);
   if (a.activeView === ActiveView.TeamRankings) {
     const rankingsView = renderTeamRankings(a);
     if (rankingsView) return rankingsView;
@@ -1552,6 +1678,8 @@ function App() {
       <Route path="/highlights" element={<AppContent />} />
       <Route path="/player/:playerId" element={<AppContent />} />
       <Route path="/rosters" element={<AppContent />} />
+      <Route path="/gms" element={<AppContent />} />
+      <Route path="/gm/:gmSlug" element={<AppContent />} />
       <Route path="/roster/:teamId" element={<AppContent />} />
       <Route path="/:teamId" element={<AppContent />} />
     </Routes>

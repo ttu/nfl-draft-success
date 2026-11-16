@@ -91,6 +91,13 @@ describe('TeamDetailContent class cards', () => {
     expect(scrolledEl.id).toBe('roster-year-2022');
   });
 
+  it('names the GM who ran each class', () => {
+    renderView();
+
+    const card = screen.getByRole('button', { name: /2021 draft class/i });
+    expect(card).toHaveTextContent('GM Brett Veach');
+  });
+
   it('activates the jump with keyboard (Enter)', () => {
     const scrollSpy = vi.fn();
     Element.prototype.scrollIntoView = scrollSpy;

@@ -1,3 +1,4 @@
+import { GM_TENURES, gmSlug } from '../lib/generalManagers';
 /**
  * The routes this site publishes as real, indexable URLs.
  *
@@ -28,6 +29,7 @@ export function buildSiteRoutes(positions: string[]): SiteRoute[] {
     { path: '/', priority: '1.0' },
     { path: '/highlights', priority: '0.9' },
     { path: '/rosters', priority: '0.9' },
+    { path: '/gms', priority: '0.8' },
   ];
 
   for (const team of TEAMS) {
@@ -45,6 +47,9 @@ export function buildSiteRoutes(positions: string[]): SiteRoute[] {
       path: `/position/${encodeURIComponent(position)}`,
       priority: '0.85',
     });
+  }
+  for (const name of new Set(GM_TENURES.map((t) => t.name))) {
+    routes.push({ path: `/gm/${gmSlug(name)}`, priority: '0.7' });
   }
 
   return routes;

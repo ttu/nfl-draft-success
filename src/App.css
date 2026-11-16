@@ -1800,6 +1800,16 @@ button {
   color: var(--ox);
   font-variant-numeric: tabular-nums;
 }
+.class-card__gm {
+  margin-top: 2px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .class-card__divider {
   height: 1px;
   background: var(--rule-2);
@@ -4823,4 +4833,190 @@ button {
   .player-career .snap-bar {
     gap: 6px;
   }
+}
+
+/* GM board (/gms) */
+/* Fixed layout at every width: the unsized first column takes the slack, so
+   the other column edges stay on whole pixels and borders don't seam. */
+.gm-board {
+  table-layout: fixed;
+}
+.gm-board__col-team {
+  width: 110px;
+}
+.gm-board__col-drafts {
+  width: 190px;
+}
+.gm-board__col-score {
+  width: 80px;
+}
+.gm-board__col-over {
+  width: 130px;
+}
+.gm-board tbody tr {
+  cursor: default;
+}
+.gm-board__name {
+  font-family: var(--f-serif);
+  font-weight: 600;
+  font-size: 15px;
+}
+.gm-board .team-row {
+  color: inherit;
+  text-decoration: none;
+}
+.gm-board__sub {
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--ink-3);
+}
+.gm-board__team-inline {
+  display: none;
+}
+.gm-board tr.gm-board__group th {
+  white-space: nowrap;
+}
+.gm-board__clear {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gm-board__clear--up {
+  color: var(--positive);
+}
+.gm-board__clear--down {
+  color: var(--negative);
+}
+@media (max-width: 560px) {
+  .gm-board th,
+  .gm-board td {
+    padding: 8px 6px;
+  }
+  .gm-board th {
+    white-space: normal;
+    letter-spacing: 0.06em;
+  }
+  .gm-board__col-drafts {
+    width: 92px;
+  }
+  .gm-board__col-over {
+    width: 76px;
+  }
+  .gm-board__score,
+  .gm-board__team {
+    display: none;
+  }
+  .gm-board .score-big {
+    font-size: 14px;
+  }
+  .gm-board__name {
+    font-size: 13px;
+  }
+  .gm-board__team-inline {
+    display: block;
+  }
+}
+.gm-board__row--unjudged .gm-board__name,
+.gm-board__row--unjudged .score-big {
+  color: var(--ink-3);
+}
+.rankings-table tbody tr.gm-board__group,
+.rankings-table tbody tr.gm-board__group:hover {
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink-3);
+}
+.gm-board__group th {
+  padding-top: 28px;
+}
+
+/* GM page (/gm/:slug) */
+.gm-detail__h2 {
+  margin: 28px 0 12px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.gm-detail__teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.gm-detail__team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--rule-2);
+  background: var(--paper-3);
+}
+.gm-detail__team-text {
+  min-width: 0;
+}
+.gm-detail__year {
+  font-family: var(--f-serif);
+  font-weight: 600;
+  font-size: 18px;
+  color: inherit;
+}
+.gm-board a.gm-board__name {
+  color: inherit;
+  text-decoration: none;
+}
+.gm-board a.gm-board__name:hover,
+.gm-board a.gm-board__name:focus-visible {
+  text-decoration: underline;
+}
+.gm-detail__years {
+  max-width: 760px;
+}
+.gm-detail__years tbody tr {
+  cursor: default;
+}
+.gm-detail__col-year {
+  width: 110px;
+}
+.gm-detail__col-team {
+  width: 110px;
+}
+.gm-detail__col-picks {
+  width: 90px;
+}
+.gm-detail__col-score {
+  width: 140px;
+}
+.gm-detail__teams {
+  max-width: 760px;
+}
+@media (max-width: 560px) {
+  .gm-detail__picks {
+    display: none;
+  }
+  .gm-detail__col-year {
+    width: 64px;
+  }
+  .gm-detail__col-team {
+    width: 56px;
+  }
+  .gm-detail__col-score {
+    width: 72px;
+  }
+  .gm-detail__year {
+    font-size: 15px;
+  }
+}
+.gm-board__teams {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }

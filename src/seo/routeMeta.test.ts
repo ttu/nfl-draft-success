@@ -111,3 +111,23 @@ describe('/rosters', () => {
     expect(meta.title).not.toBe(DEFAULT_ROUTE_META.title);
   });
 });
+
+describe('/gms', () => {
+  it('gets its own title rather than the site default', () => {
+    const meta = resolveRouteMeta('/gms');
+    expect(meta.canonicalPath).toBe('/gms');
+    expect(meta.title).not.toBe(DEFAULT_ROUTE_META.title);
+  });
+});
+
+describe('/gm/:slug', () => {
+  it('names the GM in the title', () => {
+    const meta = resolveRouteMeta('/gm/brett-veach');
+    expect(meta.title).toContain('Brett Veach');
+    expect(meta.canonicalPath).toBe('/gm/brett-veach');
+  });
+
+  it('falls back to the site default for an unknown GM', () => {
+    expect(resolveRouteMeta('/gm/nobody-here')).toEqual(DEFAULT_ROUTE_META);
+  });
+});

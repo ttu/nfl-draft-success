@@ -5,7 +5,14 @@ import { formatYearRange } from '../../lib/laggedWindow';
 import { PlayerSearch } from './PlayerSearch';
 
 export type MastheadTab =
-  'rankings' | 'team' | 'year' | 'pos' | 'highlights' | 'roster' | 'rosters';
+  | 'rankings'
+  | 'team'
+  | 'year'
+  | 'pos'
+  | 'highlights'
+  | 'roster'
+  | 'rosters'
+  | 'gms';
 
 interface MastheadProps {
   active: MastheadTab;
@@ -93,6 +100,7 @@ export function Masthead({
   const goPos = () => navigate({ pathname: '/position/QB', search });
   const goHighlights = () => navigate({ pathname: '/highlights', search });
   const goRosters = () => navigate({ pathname: '/rosters', search });
+  const goGms = () => navigate({ pathname: '/gms', search });
 
   // Team and Roster are two views of one open team, so they appear together.
   // Roster needs the id to link to and is dropped without one.
@@ -114,6 +122,7 @@ export function Masthead({
     ...(inTeamContext && teamId != null
       ? [{ id: 'roster' as const, label: 'Roster', onClick: goRoster }]
       : []),
+    { id: 'gms', label: 'GMs', onClick: goGms },
   ];
 
   return (

@@ -34,6 +34,7 @@ describe('Masthead', () => {
       'Draft Year',
       'Position',
       'Rosters',
+      'GMs',
     ]);
   });
 
@@ -47,6 +48,7 @@ describe('Masthead', () => {
       'Draft Year',
       'Position',
       'Rosters',
+      'GMs',
     ]);
   });
 
@@ -85,6 +87,7 @@ describe('Masthead', () => {
       'Position',
       'Rosters',
       'Roster',
+      'GMs',
     ]);
   });
 
