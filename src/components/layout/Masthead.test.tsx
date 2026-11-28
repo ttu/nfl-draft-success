@@ -33,8 +33,9 @@ describe('Masthead', () => {
       'Highlights',
       'Draft Year',
       'Position',
-      'Rosters',
       'GMs',
+      'Rosters',
+      'Building',
     ]);
   });
 
@@ -47,8 +48,9 @@ describe('Masthead', () => {
       'Highlights',
       'Draft Year',
       'Position',
-      'Rosters',
       'GMs',
+      'Rosters',
+      'Building',
     ]);
   });
 
@@ -85,9 +87,10 @@ describe('Masthead', () => {
       'Highlights',
       'Draft Year',
       'Position',
+      'GMs',
       'Rosters',
       'Roster',
-      'GMs',
+      'Building',
     ]);
   });
 
@@ -128,14 +131,14 @@ describe('Masthead', () => {
     const nav = () => screen.getByRole('navigation', { name: 'Primary' });
 
     renderMasthead('rankings');
-    // Five tabs wrap into two rows of three and two.
-    expect(nav().style.getPropertyValue('--nav-cols')).toBe('3');
+    // Seven tabs wrap into two rows of four and three.
+    expect(nav().style.getPropertyValue('--nav-cols')).toBe('4');
   });
 
-  it("spreads a team context's seven tabs over four columns", () => {
+  it("spreads a team context's nine tabs over five columns", () => {
     renderMasthead('team', { teamId: 'BUF', initialEntries: ['/BUF'] });
 
     const nav = screen.getByRole('navigation', { name: 'Primary' });
-    expect(nav.style.getPropertyValue('--nav-cols')).toBe('4');
+    expect(nav.style.getPropertyValue('--nav-cols')).toBe('5');
   });
 });

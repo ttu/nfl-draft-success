@@ -12,7 +12,8 @@ export type MastheadTab =
   | 'highlights'
   | 'roster'
   | 'rosters'
-  | 'gms';
+  | 'gms'
+  | 'building';
 
 interface MastheadProps {
   active: MastheadTab;
@@ -101,6 +102,11 @@ export function Masthead({
   const goHighlights = () => navigate({ pathname: '/highlights', search });
   const goRosters = () => navigate({ pathname: '/rosters', search });
   const goGms = () => navigate({ pathname: '/gms', search });
+  const goBuilding = () =>
+    navigate({
+      pathname: teamId != null ? `/building/${teamId}` : '/building',
+      search,
+    });
 
   // Team and Roster are two views of one open team, so they appear together.
   // Roster needs the id to link to and is dropped without one.
@@ -115,6 +121,7 @@ export function Masthead({
     { id: 'highlights', label: 'Highlights', onClick: goHighlights },
     { id: 'year', label: 'Draft Year', onClick: goYear },
     { id: 'pos', label: 'Position', onClick: goPos },
+    { id: 'gms', label: 'GMs', onClick: goGms },
     { id: 'rosters', label: 'Rosters', onClick: goRosters },
     // The open team's roster sits beside the league-wide board rather than
     // beside its Team tab: the two are the same page at two scopes, and
@@ -122,7 +129,7 @@ export function Masthead({
     ...(inTeamContext && teamId != null
       ? [{ id: 'roster' as const, label: 'Roster', onClick: goRoster }]
       : []),
-    { id: 'gms', label: 'GMs', onClick: goGms },
+    { id: 'building', label: 'Building', onClick: goBuilding },
   ];
 
   return (

@@ -163,6 +163,16 @@ const GmDetailView = lazy(() =>
     default: m.GmDetailView,
   })),
 );
+const BuildingView = lazy(() =>
+  import('./components/views/building/BuildingView').then((m) => ({
+    default: m.BuildingView,
+  })),
+);
+const BuildingTeamView = lazy(() =>
+  import('./components/views/building/BuildingTeamView').then((m) => ({
+    default: m.BuildingTeamView,
+  })),
+);
 const RosterRankingsView = lazy(() =>
   import('./components/views/team/RosterRankingsView').then((m) => ({
     default: m.RosterRankingsView,
@@ -194,6 +204,8 @@ const ACTIVE_VIEW_TAB: Record<ActiveView, MastheadTab> = {
   [ActiveView.RosterRankings]: 'rosters',
   [ActiveView.Gms]: 'gms',
   [ActiveView.GmDetail]: 'gms',
+  [ActiveView.Building]: 'building',
+  [ActiveView.BuildingTeam]: 'building',
 };
 
 /**
@@ -732,6 +744,8 @@ function AppContent() {
   const isRosterView = !!useMatch('/roster/:teamId');
   const isRosterRankingsView = !!useMatch('/rosters');
   const isGmsView = !!useMatch('/gms');
+  const isBuildingView = !!useMatch('/building');
+  const isBuildingTeamView = !!useMatch('/building/:teamId');
   const { isGmDetailView, gmName } = useGmRoute();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -749,6 +763,8 @@ function AppContent() {
     isGmsView,
     isGmDetailView,
     isRosterView,
+    isBuildingView,
+    isBuildingTeamView,
     hasSelectedTeam: selectedTeam != null,
   });
 
@@ -761,10 +777,10 @@ function AppContent() {
   }, [draftYearParam, routeYearValid, navigate]);
 
   useLayoutEffect(() => {
-    if (isRosterView && selectedTeam == null) {
+    if ((isRosterView || isBuildingTeamView) && selectedTeam == null) {
       navigate('/', { replace: true });
     }
-  }, [isRosterView, selectedTeam, navigate]);
+  }, [isRosterView, isBuildingTeamView, selectedTeam, navigate]);
 
   const {
     draftClasses: rosterClasses,
@@ -1284,6 +1300,30 @@ function renderSubbar(a: SubbarArgs) {
   if (activeView === ActiveView.Gms || activeView === ActiveView.GmDetail) {
     return renderGmSubbar(a.gmName, onShowRankings);
   }
+  if (activeView === ActiveView.Building) {
+    return (
+      <Subbar>
+        <button className="subbar__crumb" onClick={onShowRankings}>
+          ← Rankings
+        </button>
+        <span className="subbar__slash">/</span>
+        <span className="subbar__crumb-active">Roster building</span>
+      </Subbar>
+    );
+  }
+  if (activeView === ActiveView.BuildingTeam) {
+    return (
+      <Subbar>
+        <Link className="subbar__crumb" to="/building">
+          ← Roster building
+        </Link>
+        <span className="subbar__slash">/</span>
+        <span className="subbar__crumb-active">
+          {a.selectedTeamName ?? a.selectedTeam}
+        </span>
+      </Subbar>
+    );
+  }
   if (activeView === ActiveView.Roster) {
     return (
       <Subbar>
@@ -1545,6 +1585,16 @@ const ALL_YEARS_VIEWS: Partial<
   [ActiveView.Roster]: renderRosterView,
   [ActiveView.Gms]: renderGms,
   [ActiveView.GmDetail]: renderGmDetail,
+  [ActiveView.Building]: () => (
+    <Suspense fallback={<LoadingSpinner />}>
+      <BuildingView />
+    </Suspense>
+  ),
+  [ActiveView.BuildingTeam]: (a) => (
+    <Suspense fallback={<LoadingSpinner />}>
+      <BuildingTeamView key={a.selectedTeam} teamId={a.selectedTeam!} />
+    </Suspense>
+  ),
 };
 
 /** Dead end for a GM slug that matches nobody. */
@@ -1679,6 +1729,8 @@ function App() {
       <Route path="/player/:playerId" element={<AppContent />} />
       <Route path="/rosters" element={<AppContent />} />
       <Route path="/gms" element={<AppContent />} />
+      <Route path="/building" element={<AppContent />} />
+      <Route path="/building/:teamId" element={<AppContent />} />
       <Route path="/gm/:gmSlug" element={<AppContent />} />
       <Route path="/roster/:teamId" element={<AppContent />} />
       <Route path="/:teamId" element={<AppContent />} />

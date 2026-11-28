@@ -81,6 +81,22 @@ function rosterMeta(teamId: string): RouteMeta | null {
   };
 }
 
+function buildingMeta(teamId: string): RouteMeta | null {
+  const team = teamsById.get(teamId);
+  if (!team) return null;
+  return {
+    title: `How the ${team.name} Built Their Roster | ${SITE_NAME}`,
+    description: `Where the ${team.name}' snaps came from — draft, trades, free agency, undrafted — what each group cost against the cap, and every trade side by side.`,
+    canonicalPath: `/building/${team.id}`,
+  };
+}
+
+const BUILDING_META: RouteMeta = {
+  title: `NFL Roster Building: Draft, Trades, Free Agency | ${SITE_NAME}`,
+  description: `How all 32 NFL teams built their rosters: share of snaps by draft, trade, free agency and undrafted signings, set against winning.`,
+  canonicalPath: '/building',
+};
+
 function yearMeta(yearSegment: string): RouteMeta | null {
   if (!/^\d{4}$/.test(yearSegment)) return null;
   const year = Number(yearSegment);
@@ -148,6 +164,7 @@ const PREFIX_META: Record<
   position: positionMeta,
   roster: rosterMeta,
   gm: gmMeta,
+  building: buildingMeta,
 };
 
 /** Single-segment routes with fixed metadata. */
@@ -155,6 +172,7 @@ const STATIC_META: Record<string, RouteMeta | undefined> = {
   highlights: HIGHLIGHTS_META,
   rosters: ROSTERS_META,
   gms: GMS_META,
+  building: BUILDING_META,
 };
 
 /**

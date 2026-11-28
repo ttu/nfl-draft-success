@@ -5022,3 +5022,419 @@ button {
   flex-direction: column;
   gap: 6px;
 }
+
+/* Roster building (/building, /building/:teamId) */
+:root {
+  --ch-drafted: oklch(0.55 0.14 264);
+  --ch-undrafted: oklch(0.66 0.1 190);
+  --ch-trade: oklch(0.72 0.14 65);
+  --ch-free_agent: oklch(0.6 0.16 15);
+  --ch-dead: var(--ink-4);
+}
+.building-fill--drafted {
+  fill: var(--ch-drafted);
+  background: var(--ch-drafted);
+}
+.building-fill--undrafted {
+  fill: var(--ch-undrafted);
+  background: var(--ch-undrafted);
+}
+.building-fill--trade {
+  fill: var(--ch-trade);
+  background: var(--ch-trade);
+}
+.building-fill--free_agent {
+  fill: var(--ch-free_agent);
+  background: var(--ch-free_agent);
+}
+.building-fill--dead {
+  fill: var(--ch-dead);
+  background: var(--ch-dead);
+  opacity: 0.7;
+}
+.building-body {
+  padding: 32px 48px 0;
+}
+@media (max-width: 1280px) {
+  .building-body {
+    padding: 28px 24px 0;
+  }
+}
+@media (max-width: 900px) {
+  .building-body {
+    padding: 24px 16px 0;
+  }
+}
+.building-section {
+  margin: 0 0 40px;
+}
+.building-section .info-section-title {
+  margin: 0 0 6px;
+}
+.building-scroll {
+  /* Contains absolutely positioned screen-reader text inside the scroll box. */
+  position: relative;
+  overflow-x: auto;
+}
+/* Charts keep a readable text size on phones and scroll sideways instead. */
+.building-scroll > .building-chart {
+  min-width: 560px;
+}
+@media (max-width: 560px) {
+  .building-optional {
+    display: none;
+  }
+  .building-table .building-mix {
+    width: 56px;
+    min-width: 56px;
+  }
+  .building-table th,
+  .building-table td {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .building-table th {
+    white-space: normal;
+  }
+  .building-table .building-finishes {
+    gap: 2px;
+  }
+  .building-table .building-finish {
+    min-width: 26px;
+    font-size: 9px;
+  }
+}
+.building-tl {
+  width: 100%;
+  min-width: 1080px;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 12px;
+  table-layout: fixed;
+}
+.building-tl th {
+  color: var(--ink-3);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+.building-tl thead th:first-child {
+  width: 92px;
+}
+.building-tl th[scope='row'] {
+  padding-right: 6px;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+}
+.building-tl td {
+  padding: 5px 2px;
+  text-align: center;
+  vertical-align: middle;
+}
+.building-tl__cell {
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.building-tl__cell--on {
+  background: var(--ox);
+  border-color: var(--ox);
+  color: #fff;
+}
+.building-tl__cell--mid {
+  background: color-mix(in oklch, var(--ox) 32%, transparent);
+  border-color: color-mix(in oklch, var(--ox) 55%, transparent);
+}
+.building-tl__label {
+  display: block;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.building-tl__detail {
+  display: block;
+  overflow: hidden;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  opacity: 0.8;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.building-tl__sum td {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.building-tl__sum .building-tl__n--3,
+.building-tl__sum .building-tl__n--4 {
+  color: var(--ink);
+  font-weight: 700;
+}
+.building-tl .building-finish {
+  display: inline-block;
+}
+.building-note {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  color: var(--ink-3);
+  max-width: 70ch;
+}
+.building-subtitle {
+  margin: 20px 0 8px;
+  font-family: var(--f-display);
+  font-size: 15px;
+}
+.building-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.building-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.building-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.building-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.building-swatch--drafted {
+  background: var(--ch-drafted);
+}
+.building-swatch--undrafted {
+  background: var(--ch-undrafted);
+}
+.building-swatch--trade {
+  background: var(--ch-trade);
+}
+.building-swatch--free_agent {
+  background: var(--ch-free_agent);
+}
+.building-swatch--dead {
+  background: var(--ch-dead);
+}
+.building-chart {
+  display: block;
+  width: 100%;
+  max-width: 880px;
+  height: auto;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.building-chart__grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.building-chart__tick,
+.building-chart__axis {
+  fill: var(--ink-3);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  text-anchor: end;
+}
+.building-chart__axis {
+  text-anchor: middle;
+}
+.building-chart__tick--x {
+  text-anchor: middle;
+}
+.building-chart__finish {
+  fill: var(--ink-3);
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.building-chart__finish--CON,
+.building-chart__finish--SB {
+  fill: var(--ink);
+}
+.building-chart__finish--champion {
+  fill: var(--ox);
+  font-weight: 700;
+}
+.building-chart__win {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.building-chart__win-dot {
+  fill: var(--ink);
+}
+.building-dot circle {
+  fill: var(--ox);
+  opacity: 0.75;
+}
+.building-dot .building-dot__ring {
+  fill: none;
+  stroke: var(--ox);
+  stroke-width: 1.5;
+  opacity: 1;
+}
+.building-finishes {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.building-finish {
+  min-width: 34px;
+  padding: 2px 0;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--ink-3);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+.building-finish--CON,
+.building-finish--SB {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+.building-finish--champion {
+  color: #fff;
+  background: var(--ox);
+  border-color: var(--ox);
+}
+.building-dot text {
+  fill: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 9px;
+}
+.building-dot:hover circle,
+a:focus-visible .building-dot circle {
+  opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.building-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 28px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.building-range .building-note {
+  margin: 0;
+}
+.building-select select {
+  font: inherit;
+  font-family: var(--f-mono);
+  padding: 4px 6px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.building-bars {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+.building-bars__row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.building-bars__label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.building-bars__tracks {
+  display: grid;
+  gap: 3px;
+}
+.building-bars__track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 14px;
+}
+.building-bars__bar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 1px;
+}
+.building-bars__bar--cap {
+  background: var(--ink-4);
+  opacity: 0.6;
+}
+.building-bars__value {
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.building-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.building-table td {
+  vertical-align: top;
+}
+.building-table tbody tr {
+  cursor: default;
+}
+.building-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.building-up {
+  color: var(--positive);
+}
+.building-down {
+  color: var(--negative);
+}
+.building-date {
+  white-space: nowrap;
+}
+.building-assets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.building-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.building-mix {
+  display: flex;
+  width: 100%;
+  min-width: 120px;
+  height: 12px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.building-mix span {
+  display: block;
+  height: 100%;
+}

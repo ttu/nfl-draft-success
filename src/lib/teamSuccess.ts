@@ -11,6 +11,9 @@ export interface GamesCsvRow {
   result: string;
 }
 
+export const PLAYOFF_ROUNDS = ['WC', 'DIV', 'CON', 'SB'] as const;
+export type PlayoffRound = (typeof PLAYOFF_ROUNDS)[number];
+
 /** One team's outcomes for a single season. */
 export interface TeamSeasonRecord {
   year: number;
@@ -20,6 +23,18 @@ export interface TeamSeasonRecord {
   madePlayoffs: boolean;
   reachedSB: boolean;
   wonSB: boolean;
+  /** Deepest postseason round played; null when the team missed the playoffs. */
+  playoffRound: PlayoffRound | null;
+}
+
+/** How a season ended: out in the round named, or champion. */
+export type SeasonFinish = 'missed' | PlayoffRound | 'champion';
+
+export function seasonFinish(
+  s: Pick<TeamSeasonRecord, 'playoffRound' | 'wonSB'>,
+): SeasonFinish {
+  if (s.wonSB) return 'champion';
+  return s.playoffRound ?? 'missed';
 }
 
 /** A team's per-season outcomes, as stored in `team-success.json`. */
@@ -59,6 +74,7 @@ interface SeasonAccum {
   madePlayoffs: boolean;
   reachedSB: boolean;
   wonSB: boolean;
+  playoffRound: PlayoffRound | null;
 }
 
 function emptySeason(): SeasonAccum {
@@ -69,8 +85,12 @@ function emptySeason(): SeasonAccum {
     madePlayoffs: false,
     reachedSB: false,
     wonSB: false,
+    playoffRound: null,
   };
 }
+
+const roundDepth = (r: PlayoffRound | null) =>
+  r ? PLAYOFF_ROUNDS.indexOf(r) : -1;
 
 /**
  * Apply one played game to its two teams' season accumulators. `margin` is the
@@ -99,6 +119,10 @@ function applyGame(
   // Any non-REG game is a postseason appearance for both teams.
   homeAcc.madePlayoffs = true;
   awayAcc.madePlayoffs = true;
+  const round = PLAYOFF_ROUNDS.indexOf(gameType as PlayoffRound);
+  for (const acc of [homeAcc, awayAcc])
+    if (round > roundDepth(acc.playoffRound))
+      acc.playoffRound = PLAYOFF_ROUNDS[round];
 
   if (gameType === 'SB') {
     homeAcc.reachedSB = true;

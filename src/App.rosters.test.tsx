@@ -76,13 +76,13 @@ describe('/rosters', () => {
     expect(within(board).getByText('Roster score')).toBeInTheDocument();
   });
 
-  it('is reachable from the masthead tab after Position', async () => {
+  it('is reachable from the masthead tab after GMs', async () => {
     renderAt('/');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     const tabs = within(nav)
       .getAllByRole('button')
       .map((b) => b.textContent);
-    expect(tabs[tabs.indexOf('Position') + 1]).toBe('Rosters');
+    expect(tabs[tabs.indexOf('GMs') + 1]).toBe('Rosters');
 
     fireEvent.click(within(nav).getByRole('button', { name: 'Rosters' }));
     expect(

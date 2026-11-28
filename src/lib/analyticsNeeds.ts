@@ -74,12 +74,15 @@ export function getAnalyticsNeeds({
     // The draft-year view lists that year's undrafted class beside the picks.
     case ActiveView.DraftYears:
       return { ...NONE, freeAgentClasses: true };
-    // Position and roster views render straight from the draft classes.
+    // Position and roster views render straight from the draft classes;
+    // roster building loads its own precomputed files.
     case ActiveView.Position:
     case ActiveView.Roster:
     case ActiveView.RosterRankings:
     case ActiveView.Gms:
     case ActiveView.GmDetail:
+    case ActiveView.Building:
+    case ActiveView.BuildingTeam:
       return NONE;
   }
 }

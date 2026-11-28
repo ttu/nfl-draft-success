@@ -3,5 +3,5 @@ dist
 coverage
 *.min.js
 pnpm-lock.yaml
-public/data/*.json
+public/data/**/*.json
 .superpowers

@@ -159,3 +159,23 @@ describe('isRouteYearValid', () => {
     expect(isRouteYearValid('foo', bounds)).toBe(false);
   });
 });
+
+describe('determineActiveView — roster building', () => {
+  it('routes /building and /building/:teamId ahead of the team page', () => {
+    const base = { isYearView: false, isPositionView: false };
+    expect(
+      determineActiveView({
+        ...base,
+        isBuildingView: true,
+        hasSelectedTeam: false,
+      }),
+    ).toBe(ActiveView.Building);
+    expect(
+      determineActiveView({
+        ...base,
+        isBuildingTeamView: true,
+        hasSelectedTeam: true,
+      }),
+    ).toBe(ActiveView.BuildingTeam);
+  });
+});

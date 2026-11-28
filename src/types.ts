@@ -338,6 +338,8 @@ export const ActiveView = {
   RosterRankings: 'rosterRankings',
   Gms: 'gms',
   GmDetail: 'gmDetail',
+  Building: 'building',
+  BuildingTeam: 'buildingTeam',
 } as const;
 
 export type ActiveView = (typeof ActiveView)[keyof typeof ActiveView];

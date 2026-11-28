@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   buildSeasonRecords,
+  seasonFinish,
   teamSuccessForWindow,
   type GamesCsvRow,
 } from './teamSuccess';
@@ -92,6 +93,37 @@ describe('buildSeasonRecords', () => {
       reachedSB: true,
       wonSB: false,
     });
+  });
+
+  it('records the deepest playoff round each team played', () => {
+    const records = buildSeasonRecords(
+      [
+        game(2025, 'REG', 'SEA', 'SF', 3),
+        game(2025, 'WC', 'GB', 'SF', 7), // SF wins at home
+        game(2025, 'DIV', 'SF', 'SEA', 20), // SEA (bye) beats SF
+        game(2025, 'CON', 'LAR', 'SEA', 4),
+        game(2025, 'SB', 'NE', 'SEA', 10),
+      ],
+      2025,
+      2025,
+    );
+    const finish = (t: string) => seasonFinish(seasonOf(records, t, 2025)!);
+    expect(finish('GB')).toBe('WC');
+    expect(finish('SF')).toBe('DIV');
+    expect(finish('LAR')).toBe('CON');
+    expect(finish('NE')).toBe('SB');
+    expect(finish('SEA')).toBe('champion');
+    expect(seasonOf(records, 'SF', 2025)?.playoffRound).toBe('DIV');
+  });
+
+  it('reads a season without a playoff game as missed', () => {
+    const records = buildSeasonRecords(
+      [game(2025, 'REG', 'NYJ', 'MIA', 3)],
+      2025,
+      2025,
+    );
+    expect(seasonOf(records, 'MIA', 2025)?.playoffRound).toBeNull();
+    expect(seasonFinish(seasonOf(records, 'MIA', 2025)!)).toBe('missed');
   });
 
   it('normalizes nflverse franchise codes to canonical team ids', () => {

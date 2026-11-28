@@ -6,6 +6,7 @@ import type {
   LaggedDraftRankingsData,
 } from '../types';
 import type { TeamSuccessData } from './teamSuccess';
+import type { BuildingTeam, RosterBuildingIndex } from './rosterBuilding';
 import { stampDraftYear } from './draftClass';
 import { stampFreeAgentYear, type RawFreeAgentClass } from './freeAgentClass';
 import { LATEST_SEASON } from './rookieWindow';
@@ -195,4 +196,26 @@ export async function loadDataMeta(): Promise<DataMeta | null> {
     }
     return res.json() as Promise<DataMeta>;
   });
+}
+
+/** Roster-building league summary (`roster-building/index.json`). */
+export async function loadRosterBuildingIndex(): Promise<RosterBuildingIndex> {
+  return cached('roster-building', () =>
+    fetchJson<RosterBuildingIndex>(
+      'roster-building/index.json',
+      'roster building data',
+    ),
+  );
+}
+
+/** One team's roster-building detail (`roster-building/{teamId}.json`). */
+export async function loadRosterBuildingTeam(
+  teamId: string,
+): Promise<BuildingTeam> {
+  return cached(`roster-building/${teamId}`, () =>
+    fetchJson<BuildingTeam>(
+      `roster-building/${teamId}.json`,
+      `roster building data for ${teamId}`,
+    ),
+  );
 }

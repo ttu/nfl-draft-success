@@ -131,3 +131,12 @@ describe('/gm/:slug', () => {
     expect(resolveRouteMeta('/gm/nobody-here')).toEqual(DEFAULT_ROUTE_META);
   });
 });
+
+describe('/building', () => {
+  it('has league and per-team metadata', () => {
+    expect(resolveRouteMeta('/building').canonicalPath).toBe('/building');
+    expect(resolveRouteMeta('/building/SF').title).toMatch(
+      /San Francisco 49ers/,
+    );
+  });
+});
