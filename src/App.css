@@ -4465,7 +4465,9 @@ button {
 }
 .roster-view__stats {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  white-space: nowrap;
   font-size: 12px;
   color: var(--ink-3);
 }

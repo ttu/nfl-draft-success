@@ -2,7 +2,7 @@ import type { Acquisition, DraftClass, FreeAgentClass } from '../types';
 import { TEAMS } from '../data/teams';
 import {
   getCurrentTeamForPick,
-  rosterMeanScore,
+  rosterCoreScore,
   type RosterEntry,
 } from './currentRoster';
 import { getPlayerDraftScore } from './getPlayerRole';
@@ -12,7 +12,7 @@ import { playedSeasons } from './seasonPlayed';
 export interface RosterRanking {
   teamId: string;
   teamName: string;
-  /** Mean career score of its rostered players, or undefined when none scored. */
+  /** Mean career score of its best player in each `ROSTER_CORE_SLOTS` lineup slot, or undefined when none scored. */
   score: number | undefined;
   /** Tracked players on the roster, drafted or undrafted, scored or not. */
   players: number;
@@ -21,8 +21,8 @@ export interface RosterRanking {
 }
 
 /**
- * Every team ranked by the mean career score of the tracked players on its
- * roster right now — the same figure each team's own roster page shows, and
+ * Every team ranked by the mean career score of the best tracked player in
+ * each `ROSTER_CORE_SLOTS` lineup slot on its roster right now — the same figure each team's own roster page shows, and
  * built from the same two populations so the two can never disagree about what
  * a roster is.
  *
@@ -41,7 +41,7 @@ export function getRosterRankings(
   draftClasses: DraftClass[],
   freeAgentClasses: FreeAgentClass[],
 ): RosterRanking[] {
-  const byTeam = new Map<string, Pick<RosterEntry, 'score'>[]>();
+  const byTeam = new Map<string, Pick<RosterEntry, 'score' | 'pick'>[]>();
   for (const team of TEAMS) byTeam.set(team.id, []);
 
   const add = (pick: Acquisition) => {
@@ -51,6 +51,7 @@ export function getRosterRankings(
     if (entries === undefined) return;
     const played = playedSeasons(pick).length;
     entries.push({
+      pick,
       score: played > 0 ? getPlayerDraftScore(pick) : undefined,
     });
   };
@@ -64,7 +65,7 @@ export function getRosterRankings(
     return {
       teamId: team.id,
       teamName: team.name,
-      score: rosterMeanScore(entries),
+      score: rosterCoreScore(entries),
       players: entries.length,
     };
   })

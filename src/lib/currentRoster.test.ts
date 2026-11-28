@@ -5,6 +5,8 @@ import {
   getCurrentRoster,
   groupRosterByPosition,
   rosterMeanScore,
+  rosterCoreScore,
+  ROSTER_CORE_SIZE,
   hasRosterSnapshot,
   ROSTER_SEASON,
 } from './currentRoster';
@@ -394,5 +396,51 @@ describe('getCurrentRoster with undrafted players', () => {
     expect(roster).toHaveLength(2);
     expect(roster.every((e) => e.score !== undefined)).toBe(true);
     expect(rosterMeanScore(roster)).toBeGreaterThan(0);
+  });
+});
+
+describe('rosterCoreScore', () => {
+  const at = (position: string, score: number | undefined) => ({
+    pick: { position },
+    score,
+  });
+  type Entries = Parameters<typeof rosterCoreScore>[0];
+
+  it('has 26 lineup slots', () => {
+    expect(ROSTER_CORE_SIZE).toBe(26);
+  });
+
+  it('takes only the best players up to each position slot count', () => {
+    const entries = [
+      at('QB', 90),
+      at('QB', 10), // backup QB: only one QB slot
+      at('WR', 80),
+      at('WR', 80),
+      at('WR', 80),
+      at('WR', 0), // fourth WR: only three WR slots
+    ] as Entries;
+    expect(rosterCoreScore(entries)).toBe((90 + 80 * 3) / 4);
+  });
+
+  it('fills a slot with the next player rather than a deeper group', () => {
+    // Eight strong DL do not crowd out the lone LB: DL is capped at four.
+    const entries = [
+      ...Array.from({ length: 8 }, () => at('DE', 90)),
+      at('LB', 30),
+    ] as Entries;
+    expect(rosterCoreScore(entries)).toBe((90 * 4 + 30) / 5);
+  });
+
+  it('skips empty slots and leaves out special teams and unscored players', () => {
+    const entries = [
+      at('QB', 60),
+      at('K', 100),
+      at('RB', undefined),
+    ] as Entries;
+    expect(rosterCoreScore(entries)).toBe(60);
+  });
+
+  it('is undefined when nobody has played', () => {
+    expect(rosterCoreScore([at('QB', undefined)] as Entries)).toBeUndefined();
   });
 });

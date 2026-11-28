@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
 import type { DraftClass, FreeAgentClass } from '../../../types';
 import { DRAFT_YEAR_BOUNDS } from '../../../lib/draftYearBounds';
-import { hasRosterSnapshot } from '../../../lib/currentRoster';
+import {
+  hasRosterSnapshot,
+  ROSTER_CORE_SIZE,
+  ROSTER_CORE_SLOTS,
+} from '../../../lib/currentRoster';
 import {
   getRosterRankings,
   type RosterRanking,
@@ -16,9 +20,15 @@ interface RosterRankingsViewProps {
   freeAgentClasses: FreeAgentClass[];
 }
 
+/** "1 QB, 2 RB, …" — the lineup the roster score averages. */
+const CORE_LINEUP = Object.entries(ROSTER_CORE_SLOTS)
+  .map(([group, n]) => `${n} ${group}`)
+  .join(', ');
+
 /**
  * All 32 rosters as they stand today, ranked by the average career score of
- * the tracked players on them, drafted or undrafted.
+ * the best tracked player in each `ROSTER_CORE_SLOTS` lineup slot, drafted or
+ * undrafted.
  *
  * Deliberately not a slice of the year selector: unlike the draft rankings,
  * this asks who is on the team now, so it reads every shipped class.
@@ -82,9 +92,10 @@ function RosterRankingsHero({ rankings }: { rankings: RosterRanking[] }) {
           <p className="page-hero__lede">
             Every tracked player on a roster today — drafted or undrafted —
             scored on the seasons he actually played, wherever he arrived from.
-            A team&rsquo;s score is the average of those. Rosters here are the
-            league&rsquo;s listings, so they take in the practice squad and
-            reserve as well as the active 53.
+            A team&rsquo;s score is the average of a {ROSTER_CORE_SIZE}-man
+            lineup — its best {CORE_LINEUP} — so the starters and key backups
+            count and the practice squad and reserve listed beyond them do not.
+            A slot with no tracked player is left out, not scored zero.
           </p>
         </div>
 

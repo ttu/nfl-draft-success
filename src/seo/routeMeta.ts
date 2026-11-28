@@ -12,6 +12,7 @@
 import { findGmBySlug } from '../lib/generalManagers';
 import { TEAMS } from '../data/teams';
 import { DRAFT_YEAR_BOUNDS } from '../lib/draftYearBounds';
+import { ROSTER_CORE_SIZE } from '../lib/currentRoster';
 import { normalizeDraftPosition } from '../lib/normalizeDraftPosition';
 
 /** Production origin. Canonical and `og:url` are absolute, so they need it. */
@@ -118,7 +119,7 @@ const HIGHLIGHTS_META: RouteMeta = {
 
 const ROSTERS_META: RouteMeta = {
   title: `Current Roster Rankings | ${SITE_NAME}`,
-  description: `All 32 NFL rosters ranked by the players they have on them today: the average draft success score of every tracked draftee from ${YEAR_SPAN}.`,
+  description: `All 32 NFL rosters ranked by the players they have on them today: the average draft success score of each team's best ${ROSTER_CORE_SIZE}-man lineup of tracked players from ${YEAR_SPAN}.`,
   canonicalPath: '/rosters',
 };
 

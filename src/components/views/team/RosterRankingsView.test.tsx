@@ -21,6 +21,7 @@ const upcoming = (overrides: { retained: boolean; currentTeam?: string }) =>
     ...overrides,
   });
 
+// Real positions so each pick fills a roster-score lineup slot.
 const played = makeSeason({ year: ROSTER_SEASON - 1 });
 
 const classes = [
@@ -29,11 +30,13 @@ const classes = [
     picks: [
       makePick({
         overallPick: 1,
+        position: 'QB',
         teamId: 'KC',
         seasons: [played, upcoming({ retained: true })],
       }),
       makePick({
         overallPick: 2,
+        position: 'QB',
         teamId: 'BUF',
         seasons: [
           makeDepthSeason({ year: ROSTER_SEASON - 1 }),

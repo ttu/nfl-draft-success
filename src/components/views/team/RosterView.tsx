@@ -7,7 +7,9 @@ import {
   getCurrentRoster,
   groupRosterByPosition,
   hasRosterSnapshot,
+  rosterCoreScore,
   rosterMeanScore,
+  ROSTER_CORE_SIZE,
   type RosterEntry,
 } from '../../../lib/currentRoster';
 import { buildPlayerHref } from '../../../lib/playerBackTarget';
@@ -63,6 +65,7 @@ export function RosterView({
   const color = teamColor(teamId);
   const entries = getCurrentRoster(draftClasses, freeAgentClasses, teamId);
   const groups = groupRosterByPosition(entries);
+  const core = rosterCoreScore(entries);
   const mean = rosterMeanScore(entries);
   const snapshotPublished = hasRosterSnapshot(draftClasses);
 
@@ -86,7 +89,11 @@ export function RosterView({
         <div className="roster-view__stats">
           <span className="mono tnum">{entries.length} tracked players</span>
           <span className="mono tnum">
-            Average score {mean === undefined ? '—' : Math.round(mean)}
+            Roster score {core === undefined ? '—' : Math.round(core)} (
+            {ROSTER_CORE_SIZE}-man lineup)
+          </span>
+          <span className="mono tnum">
+            Average score {mean === undefined ? '—' : Math.round(mean)} (all)
           </span>
         </div>
         <p className="roster-view__caveat">

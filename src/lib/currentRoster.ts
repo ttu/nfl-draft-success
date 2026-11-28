@@ -151,6 +151,52 @@ export function rosterMeanScore(
 }
 
 /**
+ * Lineup slots the roster score counts: roughly 22 starters plus key backups.
+ * The tracked roster is ~70 deep (practice squad and reserve included), so a
+ * plain mean is dominated by depth players; per-position caps also stop one
+ * deep group (eight good DL) from standing in for a missing quarterback.
+ * Special teams and unrecognised positions get no slot.
+ */
+export const ROSTER_CORE_SLOTS: Partial<Record<PositionGroupId, number>> = {
+  QB: 1,
+  RB: 2,
+  WR: 3,
+  TE: 2,
+  OL: 6,
+  DL: 4,
+  LB: 3,
+  DB: 5,
+};
+
+export const ROSTER_CORE_SIZE = Object.values(ROSTER_CORE_SLOTS).reduce(
+  (sum, n) => sum + n,
+  0,
+);
+
+/**
+ * Mean score of the best scored player in each {@link ROSTER_CORE_SLOTS} slot;
+ * undefined when none have played. An empty slot is skipped rather than scored
+ * 0: veterans who entered before the tracked window are invisible here, so an
+ * unfilled QB slot more often means an untracked starter than no starter.
+ */
+export function rosterCoreScore(
+  entries: Pick<RosterEntry, 'score' | 'pick'>[],
+): number | undefined {
+  const used = new Map<PositionGroupId, number>();
+  const lineup = entries
+    .filter((e) => e.score !== undefined)
+    .sort((a, b) => b.score! - a.score!)
+    .filter((e) => {
+      const group = getPositionGroup(e.pick.position);
+      const taken = used.get(group) ?? 0;
+      if (taken >= (ROSTER_CORE_SLOTS[group] ?? 0)) return false;
+      used.set(group, taken + 1);
+      return true;
+    });
+  return rosterMeanScore(lineup);
+}
+
+/**
  * Roster split into position groups in depth-chart order, best score first
  * within each. Players awaiting their first season sort last — they have no
  * score to rank, and a zero would read as a bad one.

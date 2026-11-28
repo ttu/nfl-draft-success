@@ -25,7 +25,10 @@ const onRosterOf = (teamId: string | undefined, retained: boolean) =>
     currentTeam: teamId,
   });
 
-/** A pick who played one season at `season` quality and is on `teamId` now. */
+/**
+ * A pick who played one season at `season` quality and is on `teamId` now.
+ * A real position, so he fills a roster-score lineup slot.
+ */
 const rostered = (
   overallPick: number,
   draftTeam: string,
@@ -34,6 +37,7 @@ const rostered = (
 ) =>
   makePick({
     overallPick,
+    position: 'QB',
     teamId: draftTeam,
     seasons: [
       season,
@@ -126,6 +130,7 @@ describe('getRosterRankings with undrafted players', () => {
     makeFreeAgent({
       playerId: id,
       playerName: id,
+      position: 'QB',
       teamId,
       seasons: [
         makeSeason({ year: CURRENT - 2, snapShare }),
