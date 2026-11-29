@@ -24,6 +24,7 @@ import {
   useSearchParams,
   useNavigate,
   useMatch,
+  useLocation,
   type SetURLSearchParams,
   type NavigateFunction,
 } from 'react-router-dom';
@@ -196,17 +197,47 @@ const MIN_DATETIME_ISO = '1970-01-01T00:00:00.000Z';
 /** Masthead tab that owns each non-player view. */
 const ACTIVE_VIEW_TAB: Record<ActiveView, MastheadTab> = {
   [ActiveView.TeamRankings]: 'rankings',
-  [ActiveView.TeamDetail]: 'team',
+  [ActiveView.TeamDetail]: 'rankings',
   [ActiveView.DraftYears]: 'year',
   [ActiveView.Position]: 'pos',
   [ActiveView.Highlights]: 'highlights',
-  [ActiveView.Roster]: 'roster',
+  [ActiveView.Roster]: 'rosters',
   [ActiveView.RosterRankings]: 'rosters',
   [ActiveView.Gms]: 'gms',
   [ActiveView.GmDetail]: 'gms',
   [ActiveView.Building]: 'building',
   [ActiveView.BuildingTeam]: 'building',
 };
+
+/**
+ * Masthead tab to highlight. Team, roster and player pages are drill-downs,
+ * not sections: they keep the tab the reader came from (Position → player →
+ * team stays Position). Opened cold, they fall back to their natural owner.
+ * The tab is remembered per history entry, so Back restores what it showed.
+ */
+function useMastheadTab(
+  activeView: ActiveView,
+  isPlayerView: boolean,
+  playerRef: string | null,
+): MastheadTab {
+  const { key } = useLocation();
+  const [tabByEntry, setTabByEntry] = useState<Record<string, MastheadTab>>({});
+  const [lastTab, setLastTab] = useState<MastheadTab | null>(null);
+  const isDrillDown =
+    isPlayerView ||
+    activeView === ActiveView.TeamDetail ||
+    activeView === ActiveView.Roster;
+  const fallback = isPlayerView
+    ? resolvePlayerOriginTab(playerRef)
+    : ACTIVE_VIEW_TAB[activeView];
+  const tab = isDrillDown
+    ? (tabByEntry[key] ?? lastTab ?? fallback)
+    : ACTIVE_VIEW_TAB[activeView];
+  // Render-time state sync (React's "previous render" pattern): no flash.
+  if (tab !== lastTab) setLastTab(tab);
+  if (tabByEntry[key] !== tab) setTabByEntry((m) => ({ ...m, [key]: tab }));
+  return tab;
+}
 
 /**
  * Keeps `/position/:position` on a position that actually exists in the loaded
@@ -1049,10 +1080,11 @@ function AppContent() {
       ? getTeamDepthChartUrl(selectedTeam, selectedTeamData.name)
       : null;
 
-  // Active tab for masthead
-  const activeTab: MastheadTab = isPlayerView
-    ? resolvePlayerOriginTab(searchParams.get('ref'), TEAMS)
-    : ACTIVE_VIEW_TAB[activeView];
+  const activeTab = useMastheadTab(
+    activeView,
+    isPlayerView,
+    searchParams.get('ref'),
+  );
 
   return (
     <main className="app">
@@ -1331,9 +1363,12 @@ function renderSubbar(a: SubbarArgs) {
           ← Rosters
         </button>
         <span className="subbar__slash">/</span>
-        <span className="subbar__crumb-active">
+        <Link
+          className="subbar__crumb"
+          to={`/${selectedTeam}?from=${from}&to=${to}`}
+        >
           {selectedTeamName ?? selectedTeam}
-        </span>
+        </Link>
         <span className="subbar__slash">/</span>
         <span className="subbar__crumb-active">Roster</span>
       </Subbar>

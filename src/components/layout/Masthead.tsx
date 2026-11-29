@@ -5,15 +5,7 @@ import { formatYearRange } from '../../lib/laggedWindow';
 import { PlayerSearch } from './PlayerSearch';
 
 export type MastheadTab =
-  | 'rankings'
-  | 'team'
-  | 'year'
-  | 'pos'
-  | 'highlights'
-  | 'roster'
-  | 'rosters'
-  | 'gms'
-  | 'building';
+  'rankings' | 'year' | 'pos' | 'highlights' | 'rosters' | 'gms' | 'building';
 
 interface MastheadProps {
   active: MastheadTab;
@@ -55,8 +47,7 @@ export function Masthead({
    *
    * The bar scrolls horizontally with its scrollbar hidden, so a tab past the
    * right edge is not merely off-screen — it is silently half-cut, which reads
-   * as a broken label rather than as something to scroll to. The team Roster
-   * tab is last and the likeliest to land there.
+   * as a broken label rather than as something to scroll to.
    */
   useEffect(() => {
     const tab = activeTabRef.current;
@@ -90,10 +81,6 @@ export function Masthead({
       : '';
 
   const goRankings = () => navigate({ pathname: '/', search });
-  const goTeam = () =>
-    navigate({ pathname: teamId != null ? `/${teamId}` : '/', search });
-  const goRoster = () =>
-    teamId != null && navigate({ pathname: `/roster/${teamId}`, search });
   const goYear = () => {
     const y = effectiveTo ?? '2026';
     navigate({ pathname: `/year/${y}`, search });
@@ -108,27 +95,13 @@ export function Masthead({
       search,
     });
 
-  // Team and Roster are two views of one open team, so they appear together.
-  // Roster needs the id to link to and is dropped without one.
-  const inTeamContext =
-    teamId != null || active === 'team' || active === 'roster';
-
   const tabs: Array<{ id: MastheadTab; label: string; onClick: () => void }> = [
     { id: 'rankings', label: 'Rankings', onClick: goRankings },
-    ...(inTeamContext
-      ? [{ id: 'team' as const, label: 'Team', onClick: goTeam }]
-      : []),
     { id: 'highlights', label: 'Highlights', onClick: goHighlights },
     { id: 'year', label: 'Draft Year', onClick: goYear },
     { id: 'pos', label: 'Position', onClick: goPos },
     { id: 'gms', label: 'GMs', onClick: goGms },
     { id: 'rosters', label: 'Rosters', onClick: goRosters },
-    // The open team's roster sits beside the league-wide board rather than
-    // beside its Team tab: the two are the same page at two scopes, and
-    // reading one straight after the other is what the pairing is for.
-    ...(inTeamContext && teamId != null
-      ? [{ id: 'roster' as const, label: 'Roster', onClick: goRoster }]
-      : []),
     { id: 'building', label: 'Building', onClick: goBuilding },
   ];
 
@@ -164,6 +137,7 @@ export function Masthead({
             type="button"
             ref={t.id === active ? activeTabRef : undefined}
             className={t.id === active ? 'is-active' : ''}
+            aria-current={t.id === active ? 'true' : undefined}
             onClick={t.onClick}
           >
             {t.label}

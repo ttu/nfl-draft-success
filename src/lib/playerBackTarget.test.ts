@@ -118,36 +118,34 @@ describe('resolvePlayerBackTarget', () => {
 
 describe('resolvePlayerOriginTab', () => {
   it('defaults to rankings when there is no origin', () => {
-    expect(resolvePlayerOriginTab(null, teams)).toBe('rankings');
+    expect(resolvePlayerOriginTab(null)).toBe('rankings');
   });
 
-  it('returns the team tab for a team origin', () => {
-    expect(resolvePlayerOriginTab('/TB?from=2021&to=2026', teams)).toBe('team');
+  it('keeps rankings for a team origin', () => {
+    expect(resolvePlayerOriginTab('/TB?from=2021&to=2026')).toBe('rankings');
   });
 
   it('returns the year tab for a year origin', () => {
-    expect(resolvePlayerOriginTab('/year/2022', teams)).toBe('year');
+    expect(resolvePlayerOriginTab('/year/2022')).toBe('year');
   });
 
   it('returns the position tab for a position origin', () => {
-    expect(
-      resolvePlayerOriginTab('/position/QB?from=2021&to=2026', teams),
-    ).toBe('pos');
+    expect(resolvePlayerOriginTab('/position/QB?from=2021&to=2026')).toBe(
+      'pos',
+    );
   });
 
   it('returns the highlights tab for a highlights origin', () => {
-    expect(resolvePlayerOriginTab('/highlights?from=2021&to=2026', teams)).toBe(
+    expect(resolvePlayerOriginTab('/highlights?from=2021&to=2026')).toBe(
       'highlights',
     );
   });
 
   it('returns the rankings tab for the rankings landing origin', () => {
-    expect(resolvePlayerOriginTab('/?from=2021&to=2026', teams)).toBe(
-      'rankings',
-    );
+    expect(resolvePlayerOriginTab('/?from=2021&to=2026')).toBe('rankings');
   });
 
   it('falls back to rankings for an unknown team id', () => {
-    expect(resolvePlayerOriginTab('/ZZZ', teams)).toBe('rankings');
+    expect(resolvePlayerOriginTab('/ZZZ')).toBe('rankings');
   });
 });

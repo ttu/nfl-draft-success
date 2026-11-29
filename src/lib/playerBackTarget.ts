@@ -34,8 +34,7 @@ export function buildPlayerHref(playerId: string, ref?: string | null): string {
 }
 
 /** Primary-nav tab that owns the player detail view, based on its origin. */
-export type PlayerOriginTab =
-  'rankings' | 'team' | 'year' | 'pos' | 'highlights';
+export type PlayerOriginTab = 'rankings' | 'year' | 'pos' | 'highlights';
 
 /** Classified origin of a player detail `ref`, before team-id validation. */
 type RefOrigin =
@@ -65,13 +64,12 @@ function classifyRefOrigin(ref: string): RefOrigin {
 
 /**
  * Maps the player detail's `ref` origin to the primary-nav tab that should stay
- * highlighted while the player is open, so the masthead reflects where the user
- * came from (Position, Draft Year, a team page, or the rankings landing) rather
- * than always defaulting to Team.
+ * highlighted while the player is open, so the masthead reflects the section the
+ * user came from (Position, Draft Year, Highlights). Team pages belong to the
+ * Rankings section, so a team origin keeps Rankings.
  */
 export function resolvePlayerOriginTab(
   ref: string | null | undefined,
-  teams: Pick<Team, 'id'>[],
 ): PlayerOriginTab {
   if (!ref) return 'rankings';
 
@@ -83,8 +81,6 @@ export function resolvePlayerOriginTab(
       return 'pos';
     case 'highlights':
       return 'highlights';
-    case 'team':
-      return teams.some((t) => t.id === origin.teamId) ? 'team' : 'rankings';
     default:
       return 'rankings';
   }

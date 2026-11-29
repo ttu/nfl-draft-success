@@ -39,74 +39,14 @@ describe('Masthead', () => {
     ]);
   });
 
-  it('places Highlights between Team and Draft Year when a team is open', () => {
-    const labels = Array.from(renderMasthead('team'), (b) => b.textContent);
-
-    expect(labels).toEqual([
-      'Rankings',
-      'Team',
-      'Highlights',
-      'Draft Year',
-      'Position',
-      'GMs',
-      'Rosters',
-      'Building',
-    ]);
-  });
-
-  it('offers both Team and Roster tabs when a team is open', () => {
-    render(
-      <MemoryRouter initialEntries={['/BUF']}>
-        <Masthead
-          active="team"
-          teamId="BUF"
-          dataLastUpdatedDate="Jan 1, 2026"
-          onShowInfo={() => {}}
-          dark={false}
-          onToggleDark={() => {}}
-        />
-      </MemoryRouter>,
-    );
-    const labels = screen
-      .getAllByRole('button')
-      .map((b) => b.textContent)
-      .filter(Boolean);
-    expect(labels).toContain('Team');
-    expect(labels).toContain('Roster');
-  });
-
-  it("puts the open team's Roster tab beside the league-wide Rosters board", () => {
+  it('shows no per-team tabs when a team is open: team pages keep their section tab', () => {
     const labels = Array.from(
-      renderMasthead('team', { teamId: 'BUF', initialEntries: ['/BUF'] }),
+      renderMasthead('rankings', { teamId: 'BUF', initialEntries: ['/BUF'] }),
       (b) => b.textContent,
     );
 
-    expect(labels).toEqual([
-      'Rankings',
-      'Team',
-      'Highlights',
-      'Draft Year',
-      'Position',
-      'GMs',
-      'Rosters',
-      'Roster',
-      'Building',
-    ]);
-  });
-
-  it('omits the Roster tab when no team is open', () => {
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <Masthead
-          active="rankings"
-          dataLastUpdatedDate="Jan 1, 2026"
-          onShowInfo={() => {}}
-          dark={false}
-          onToggleDark={() => {}}
-        />
-      </MemoryRouter>,
-    );
-    expect(screen.queryByRole('button', { name: 'Roster' })).toBeNull();
+    expect(labels).not.toContain('Team');
+    expect(labels).not.toContain('Roster');
   });
 
   it('scrolls the active tab into view, so a nav too wide to fit never shows it half-cut', () => {
@@ -114,14 +54,11 @@ describe('Masthead', () => {
     const original = HTMLElement.prototype.scrollIntoView;
     HTMLElement.prototype.scrollIntoView = scrollIntoView;
     try {
-      renderMasthead('roster', {
-        teamId: 'BUF',
-        initialEntries: ['/roster/BUF'],
-      });
+      renderMasthead('building', { initialEntries: ['/building'] });
 
       expect(scrollIntoView).toHaveBeenCalled();
       const target = scrollIntoView.mock.instances[0] as HTMLElement;
-      expect(target.textContent).toBe('Roster');
+      expect(target.textContent).toBe('Building');
     } finally {
       HTMLElement.prototype.scrollIntoView = original;
     }
@@ -133,12 +70,5 @@ describe('Masthead', () => {
     renderMasthead('rankings');
     // Seven tabs wrap into two rows of four and three.
     expect(nav().style.getPropertyValue('--nav-cols')).toBe('4');
-  });
-
-  it("spreads a team context's nine tabs over five columns", () => {
-    renderMasthead('team', { teamId: 'BUF', initialEntries: ['/BUF'] });
-
-    const nav = screen.getByRole('navigation', { name: 'Primary' });
-    expect(nav.style.getPropertyValue('--nav-cols')).toBe('5');
   });
 });

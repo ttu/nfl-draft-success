@@ -227,9 +227,8 @@ const TeamHero = memo(function TeamHero({
   const team = TEAMS.find((t) => t.id === selectedTeam);
   const color = teamColor(selectedTeam);
   const fg = teamFg(color);
-  // Preserve the current year-range query string, matching how Masthead's
-  // Roster tab navigates — otherwise the round trip through /roster/:teamId
-  // and back silently resets it to the default window.
+  // Preserve the current year-range query string — otherwise the round trip
+  // through /roster/:teamId and back silently resets it to the default window.
   const { search } = useLocation();
   const rosterHref = `/roster/${selectedTeam}${search}`;
 

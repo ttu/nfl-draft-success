@@ -11,7 +11,12 @@ test('a team roster deep link renders and links back to the team page', async ({
     page.getByRole('heading', { name: 'Quarterbacks' }),
   ).toBeVisible();
 
-  await page.getByRole('button', { name: 'Team' }).click();
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Primary' })
+      .getByRole('button', { name: 'Rosters' }),
+  ).toHaveClass(/is-active/);
+  await page.getByRole('link', { name: 'Buffalo Bills' }).click();
   await expect(page).toHaveURL(/\/BUF(\?|$)/);
 });
 
